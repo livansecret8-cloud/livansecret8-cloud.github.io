@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nsita Livan — Cloudsec Technologies | Web Developer & Graphic Designer, Kampala</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   TOKENS
+============================================================ */
+:root {
+  --teal-900: #022c22;
+  --teal-800: #064e3b;
+  --teal-700: #065f46;
+  --teal-600: #047857;
+  --teal-500: #059669;
+  --teal-400: #10b981;
+  --teal-300: #34d399;
+  --teal-200: #6ee7b7;
+  --teal-100: #d1fae5;
+  --teal-50:  #ecfdf5;
+  --gold:     #f59e0b;
+  --navy:     #0a0f1e;
+  --slate:    #334155;
+  --muted:    #64748b;
+  --light:    #f8fafc;
+  --white:    #ffffff;
+  --display:  'Playfair Display', Georgia, serif;
+  --body:     'Outfit', sans-serif;
+  --ease:     cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ============================================================
+   RESET & BASE
+============================================================ */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--body); background: var(--white); color: var(--navy); overflow-x: hidden; }
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ============================================================
+   NAV
+============================================================ */
+.nav {
+  position: fixed; top:0; left:0; right:0; z-index:200;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 1.1rem 4rem;
+  background: rgba(2,44,34,0.96);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(52,211,153,0.12);
+}
+.nav-logo {
+  font-family: var(--display);
+  font-size: 1.35rem; font-weight: 700;
+  color: var(--white); letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--teal-300); }
+.nav-links { display:flex; gap:2.5rem; list-style:none; }
+.nav-links a { font-size:0.85rem; font-weight:500; color:rgba(255,255,255,0.6); letter-spacing:0.04em; text-transform:uppercase; transition:color 0.2s; }
+.nav-links a:hover { color:var(--teal-300); }
+.nav-actions { display:flex; align-items:center; gap:1rem; }
+.nav-btn {
+  background: var(--teal-400); color: var(--teal-900);
+  padding: 0.6rem 1.5rem; border-radius: 50px;
+  font-family: var(--body); font-size:0.82rem; font-weight:700;
+  letter-spacing:0.04em; text-transform:uppercase;
+  border:none; cursor:pointer; transition:all 0.2s;
+}
+.nav-btn:hover { background: var(--teal-300); transform:translateY(-1px); }
+.hamburger { display:none; background:none; border:none; color:var(--white); font-size:1.4rem; cursor:pointer; }
+
+/* ============================================================
+   SECTION 1 — HERO
+   PURPOSE: Immediately communicate who you are, what you do,
+   and where you are. One bold statement. One clear CTA.
+   WHY FIRST: Visitors decide in 3 seconds whether to stay.
+============================================================ */
+.hero {
+  min-height: 100vh;
+  background: var(--teal-900);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+  padding-top: 72px;
+}
+
+/* Decorative teal orbs */
+.hero::before {
+  content:'';
+  position:absolute; top:-20%; right:-10%;
+  width:700px; height:700px;
+  background: radial-gradient(circle, rgba(16,185,129,0.18) 0%, transparent 65%);
+  border-radius:50%; pointer-events:none;
+}
+.hero::after {
+  content:'';
+  position:absolute; bottom:-30%; left:-5%;
+  width:500px; height:500px;
+  background: radial-gradient(circle, rgba(6,95,70,0.4) 0%, transparent 65%);
+  border-radius:50%; pointer-events:none;
+}
+
+/* Dot grid texture */
+.hero-texture {
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle, rgba(52,211,153,0.15) 1px, transparent 1px);
+  background-size: 36px 36px;
+  pointer-events:none;
+}
+
+.hero-left {
+  display:flex; flex-direction:column; justify-content:center;
+  padding: 5rem 3rem 5rem 4rem;
+  position:relative; z-index:1;
+}
+
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:0.6rem;
+  background: rgba(52,211,153,0.1);
+  border: 1px solid rgba(52,211,153,0.25);
+  color: var(--teal-300);
+  padding: 0.4rem 1.1rem; border-radius:50px;
+  font-size:0.75rem; font-weight:600;
+  letter-spacing:0.1em; text-transform:uppercase;
+  margin-bottom: 1.75rem;
+  width:fit-content;
+  animation: fadeUp 0.8s var(--ease) both;
+}
+.hero-eyebrow-dot { width:6px; height:6px; background:var(--teal-400); border-radius:50%; animation: pulse 2s infinite; }
+
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+.hero-headline {
+  font-family: var(--display);
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  font-weight: 900;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s 0.1s var(--ease) both;
+}
+.hero-headline .accent { color: var(--teal-300); font-style:italic; }
+.hero-headline .line-stroke {
+  -webkit-text-stroke: 2px var(--teal-400);
+  color: transparent;
+}
+
+.hero-sub {
+  font-size: 1.08rem; color: rgba(255,255,255,0.6);
+  max-width: 440px; line-height:1.75; font-weight:300;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.8s 0.2s var(--ease) both;
+}
+
+.hero-actions {
+  display:flex; gap:1rem; flex-wrap:wrap;
+  animation: fadeUp 0.8s 0.3s var(--ease) both;
+}
+.btn-hero-primary {
+  background: var(--teal-400); color: var(--teal-900);
+  padding: 1rem 2.2rem; border-radius:50px;
+  font-weight:700; font-size:0.95rem;
+  display:inline-flex; align-items:center; gap:0.5rem;
+  transition:all 0.25s var(--ease); border:none; cursor:pointer;
+}
+.btn-hero-primary:hover { background:var(--teal-300); transform:translateY(-3px); box-shadow:0 16px 32px rgba(16,185,129,0.3); }
+.btn-hero-secondary {
+  background:transparent; color:var(--white);
+  padding: 1rem 2.2rem; border-radius:50px;
+  font-weight:500; font-size:0.95rem;
+  border: 1px solid rgba(255,255,255,0.25);
+  display:inline-flex; align-items:center; gap:0.5rem;
+  transition:all 0.25s;
+}
+.btn-hero-secondary:hover { border-color:var(--teal-400); color:var(--teal-300); }
+
+.hero-stats {
+  display:flex; gap:2.5rem; margin-top:3.5rem;
+  padding-top:2rem; border-top:1px solid rgba(255,255,255,0.1);
+  animation: fadeUp 0.8s 0.4s var(--ease) both;
+}
+.hero-stat-num {
+  font-family:var(--display); font-size:2.4rem; font-weight:700;
+  color:var(--white); line-height:1;
+}
+.hero-stat-num span { color:var(--teal-400); }
+.hero-stat-label { font-size:0.78rem; color:rgba(255,255,255,0.45); text-transform:uppercase; letter-spacing:0.08em; margin-top:0.3rem; }
+
+/* Hero right — visual card stack */
+.hero-right {
+  display:flex; align-items:center; justify-content:center;
+  position:relative; z-index:1;
+  padding: 5rem 4rem 5rem 2rem;
+}
+.hero-card-stack { position:relative; width:340px; height:420px; }
+
+.hero-card {
+  position:absolute; border-radius:20px; overflow:hidden;
+  box-shadow: 0 32px 64px rgba(0,0,0,0.4);
+}
+.hero-card-main {
+  width:300px; height:380px;
+  background: linear-gradient(145deg, var(--teal-700), var(--teal-900));
+  border: 1px solid rgba(52,211,153,0.2);
+  top:20px; left:20px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:1rem;
+  animation: fadeIn 1s 0.5s both;
+}
+.hero-card-avatar {
+  width:100px; height:100px; border-radius:50%;
+  background: rgba(52,211,153,0.15);
+  border: 3px solid var(--teal-400);
+  display:flex; align-items:center; justify-content:center;
+  font-size:2.5rem; color:var(--teal-300);
+}
+.hero-card-name { font-family:var(--display); font-size:1.3rem; color:var(--white); font-weight:700; }
+.hero-card-role { font-size:0.78rem; color:var(--teal-300); letter-spacing:0.08em; text-transform:uppercase; text-align:center; padding:0 1.5rem; }
+.hero-card-location {
+  display:flex; align-items:center; gap:0.4rem;
+  font-size:0.78rem; color:rgba(255,255,255,0.45);
+}
+
+.hero-card-badge {
+  position:absolute; bottom:-10px; right:-10px;
+  width:110px; height:110px; border-radius:16px;
+  background: var(--teal-400);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  box-shadow: 0 12px 32px rgba(16,185,129,0.4);
+  animation: fadeIn 1s 0.8s both;
+}
+.hero-card-badge-num { font-family:var(--display); font-size:2rem; font-weight:700; color:var(--teal-900); line-height:1; }
+.hero-card-badge-label { font-size:0.65rem; color:var(--teal-900); font-weight:700; text-transform:uppercase; letter-spacing:0.06em; text-align:center; }
+
+.hero-card-float {
+  position:absolute; top:-15px; right:10px;
+  background:var(--white); border-radius:12px;
+  padding:0.8rem 1.1rem;
+  display:flex; align-items:center; gap:0.6rem;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  animation: fadeIn 1s 1s both;
+}
+.hero-card-float-icon { font-size:1.1rem; color:var(--teal-600); }
+.hero-card-float-text { font-size:0.75rem; font-weight:600; color:var(--navy); }
+.hero-card-float-sub { font-size:0.68rem; color:var(--muted); }
+
+/* ============================================================
+   SECTION 2 — TRUST
+   PURPOSE: Social proof logos/credentials right after the hero.
+   WHY HERE: Visitors are curious but skeptical. Show immediately
+   that real clients trust you before pitching services.
+============================================================ */
+.trust {
+  background: var(--teal-50);
+  border-top: 1px solid var(--teal-100);
+  border-bottom: 1px solid var(--teal-100);
+  padding: 3rem 4rem;
+}
+.trust-inner {
+  max-width:1100px; margin:0 auto;
+  display:flex; align-items:center; gap:3rem; flex-wrap:wrap;
+}
+.trust-label {
+  font-size:0.75rem; font-weight:700; color:var(--teal-700);
+  text-transform:uppercase; letter-spacing:0.12em;
+  white-space:nowrap; flex-shrink:0;
+}
+.trust-divider { width:1px; height:32px; background:var(--teal-200); flex-shrink:0; }
+.trust-logos { display:flex; align-items:center; gap:2.5rem; flex-wrap:wrap; flex:1; }
+.trust-logo {
+  font-family:var(--display); font-size:1.1rem; font-weight:700;
+  color: var(--teal-700); opacity:0.6;
+  transition: opacity 0.2s;
+  white-space:nowrap;
+}
+.trust-logo:hover { opacity:1; }
+.trust-badges { display:flex; gap:1rem; flex-wrap:wrap; margin-left:auto; }
+.trust-badge {
+  display:flex; align-items:center; gap:0.5rem;
+  background:var(--white); border:1px solid var(--teal-200);
+  padding:0.5rem 1rem; border-radius:50px;
+  font-size:0.78rem; font-weight:600; color:var(--teal-700);
+}
+.trust-badge i { color:var(--teal-500); font-size:0.85rem; }
+
+/* ============================================================
+   SECTION 3 — SERVICES
+   PURPOSE: Show clearly what you offer and for whom.
+   WHY HERE: Now visitors know you're credible, they want to
+   know "Can you solve MY problem?" Answer that here.
+============================================================ */
+.services {
+  background: var(--white);
+  padding: 7rem 4rem;
+}
+.services-inner { max-width:1100px; margin:0 auto; }
+.section-header { margin-bottom:4rem; }
+.section-eyebrow {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-size:0.75rem; font-weight:700; color:var(--teal-600);
+  text-transform:uppercase; letter-spacing:0.12em;
+  margin-bottom:0.75rem;
+}
+.section-eyebrow::before { content:''; width:28px; height:2px; background:var(--teal-400); border-radius:2px; }
+.section-title {
+  font-family:var(--display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight:700; letter-spacing:-0.02em; line-height:1.15;
+  color:var(--navy); margin-bottom:1rem;
+}
+.section-title em { color:var(--teal-600); font-style:italic; }
+.section-desc { color:var(--muted); font-size:1rem; max-width:500px; font-weight:300; line-height:1.8; }
+
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; }
+
+.service-card {
+  border-radius:20px; padding:2.25rem;
+  border: 1.5px solid #e2e8f0;
+  background:var(--white);
+  transition:all 0.3s var(--ease);
+  position:relative; overflow:hidden;
+  cursor:pointer;
+}
+.service-card::before {
+  content:'';
+  position:absolute; top:0; left:0; right:0; height:3px;
+  background: linear-gradient(90deg, var(--teal-400), var(--teal-300));
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.3s var(--ease);
+}
+.service-card:hover { border-color:var(--teal-200); transform:translateY(-6px); box-shadow:0 24px 48px rgba(6,78,59,0.1); }
+.service-card:hover::before { transform:scaleX(1); }
+.service-card.featured {
+  background: linear-gradient(145deg, var(--teal-800), var(--teal-900));
+  border-color: transparent;
+  color:var(--white);
+}
+.service-card.featured::before { display:none; }
+
+.service-num { font-size:0.72rem; font-weight:700; color:var(--teal-400); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:1.25rem; }
+.service-card.featured .service-num { color:var(--teal-300); }
+
+.service-icon-wrap {
+  width:56px; height:56px; border-radius:14px;
+  background:var(--teal-50); border:1.5px solid var(--teal-100);
+  display:flex; align-items:center; justify-content:center;
+  font-size:1.4rem; color:var(--teal-600);
+  margin-bottom:1.5rem;
+  transition:all 0.3s;
+}
+.service-card:hover .service-icon-wrap { background:var(--teal-400); color:var(--white); border-color:var(--teal-400); }
+.service-card.featured .service-icon-wrap { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.2); color:var(--teal-300); }
+
+.service-title { font-family:var(--display); font-size:1.3rem; font-weight:700; color:var(--navy); margin-bottom:0.65rem; }
+.service-card.featured .service-title { color:var(--white); }
+
+.service-desc { font-size:0.88rem; color:var(--muted); line-height:1.75; margin-bottom:1.5rem; font-weight:300; }
+.service-card.featured .service-desc { color:rgba(255,255,255,0.6); }
+
+.service-list { list-style:none; display:flex; flex-direction:column; gap:0.5rem; }
+.service-list li { display:flex; align-items:center; gap:0.6rem; font-size:0.82rem; color:var(--slate); }
+.service-list li::before { content:'✓'; color:var(--teal-500); font-weight:700; font-size:0.8rem; flex-shrink:0; }
+.service-card.featured .service-list li { color:rgba(255,255,255,0.7); }
+.service-card.featured .service-list li::before { color:var(--teal-300); }
+
+.service-footer { margin-top:2rem; padding-top:1.25rem; border-top:1px solid #e2e8f0; display:flex; align-items:center; justify-content:space-between; }
+.service-card.featured .service-footer { border-color:rgba(255,255,255,0.1); }
+.service-cta { font-size:0.82rem; font-weight:600; color:var(--teal-600); display:flex; align-items:center; gap:0.4rem; transition:gap 0.2s; }
+.service-card:hover .service-cta { gap:0.7rem; }
+.service-card.featured .service-cta { color:var(--teal-300); }
+.service-tag { font-size:0.7rem; font-weight:600; color:var(--muted); background:#f1f5f9; padding:0.25rem 0.7rem; border-radius:50px; }
+.service-card.featured .service-tag { background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.5); }
+
+/* ============================================================
+   SECTION 4 — SOCIAL PROOF
+   PURPOSE: Real testimonials from real clients.
+   WHY HERE: After seeing your services, visitors think "But can
+   you actually deliver?" Show them others who say YES.
+============================================================ */
+.social-proof {
+  background: var(--teal-900);
+  padding: 7rem 4rem;
+  position:relative; overflow:hidden;
+}
+.social-proof::before {
+  content:''; position:absolute; top:0; right:0;
+  width:500px; height:500px;
+  background:radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 60%);
+  pointer-events:none;
+}
+.social-proof-inner { max-width:1100px; margin:0 auto; }
+.social-proof .section-eyebrow { color:var(--teal-300); }
+.social-proof .section-eyebrow::before { background:var(--teal-400); }
+.social-proof .section-title { color:var(--white); }
+.social-proof .section-title em { color:var(--teal-300); }
+.social-proof .section-desc { color:rgba(255,255,255,0.5); }
+
+.testimonials-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:0; }
+
+.testimonial-card {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(52,211,153,0.12);
+  border-radius:20px; padding:2rem;
+  transition:all 0.3s var(--ease);
+  position:relative;
+}
+.testimonial-card:hover { background:rgba(255,255,255,0.09); border-color:rgba(52,211,153,0.3); transform:translateY(-4px); }
+.testimonial-card.highlight {
+  background: linear-gradient(145deg, rgba(16,185,129,0.15), rgba(6,78,59,0.3));
+  border-color:rgba(52,211,153,0.3);
+}
+
+.testimonial-quote-icon { font-size:2rem; color:var(--teal-600); margin-bottom:1rem; line-height:1; }
+.testimonial-stars { display:flex; gap:3px; margin-bottom:1rem; }
+.testimonial-stars i { color:var(--gold); font-size:0.85rem; }
+.testimonial-text { font-size:0.93rem; color:rgba(255,255,255,0.72); line-height:1.85; font-weight:300; font-style:italic; margin-bottom:1.75rem; }
+.testimonial-author { display:flex; align-items:center; gap:0.85rem; }
+.testimonial-avatar {
+  width:44px; height:44px; border-radius:50%;
+  background:var(--teal-700);
+  display:flex; align-items:center; justify-content:center;
+  font-family:var(--display); font-size:1rem; font-weight:700; color:var(--white);
+  flex-shrink:0;
+}
+.testimonial-name { font-size:0.9rem; font-weight:600; color:var(--white); }
+.testimonial-role { font-size:0.75rem; color:rgba(255,255,255,0.4); margin-top:0.1rem; }
+.testimonial-project { font-size:0.7rem; color:var(--teal-400); font-weight:600; letter-spacing:0.06em; text-transform:uppercase; margin-top:0.15rem; }
+
+.proof-stats {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:1px; background:rgba(52,211,153,0.1);
+  border:1px solid rgba(52,211,153,0.15);
+  border-radius:16px; margin-top:4rem; overflow:hidden;
+}
+.proof-stat {
+  background:rgba(2,44,34,0.8);
+  padding:2rem; text-align:center;
+  transition:background 0.2s;
+}
+.proof-stat:hover { background:rgba(6,78,59,0.6); }
+.proof-stat-num { font-family:var(--display); font-size:2.5rem; font-weight:700; color:var(--white); line-height:1; }
+.proof-stat-num span { color:var(--teal-400); }
+.proof-stat-label { font-size:0.78rem; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:0.08em; margin-top:0.4rem; }
+
+/* ============================================================
+   SECTION 5 — FAQ
+   PURPOSE: Eliminate objections and answer common questions.
+   WHY HERE: Before the final CTA, remove every reason a visitor
+   might hesitate. Informed visitors convert better.
+============================================================ */
+.faq {
+  background: var(--light);
+  padding: 7rem 4rem;
+}
+.faq-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1.4fr; gap:6rem; align-items:start; }
+
+.faq-left { position:sticky; top:120px; }
+.faq-left .section-title { margin-bottom:1.25rem; }
+.faq-left p { color:var(--muted); font-size:0.95rem; line-height:1.8; font-weight:300; margin-bottom:2rem; }
+.faq-contact-card {
+  background:var(--teal-800); border-radius:16px; padding:1.75rem;
+  display:flex; flex-direction:column; gap:0.5rem;
+}
+.faq-contact-card p { color:rgba(255,255,255,0.6); font-size:0.85rem; margin:0; }
+.faq-contact-card strong { color:var(--white); font-size:1rem; }
+.faq-contact-card a {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  color:var(--teal-300); font-size:0.85rem; font-weight:600;
+  margin-top:0.5rem; transition:gap 0.2s;
+}
+.faq-contact-card a:hover { gap:0.8rem; }
+
+.faq-list { display:flex; flex-direction:column; gap:0; }
+.faq-item {
+  border-bottom:1px solid #e2e8f0;
+  overflow:hidden;
+}
+.faq-item:first-child { border-top:1px solid #e2e8f0; }
+.faq-question {
+  width:100%; background:none; border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:1.5rem 0; gap:1rem;
+  text-align:left;
+}
+.faq-question-text { font-size:0.97rem; font-weight:600; color:var(--navy); line-height:1.4; }
+.faq-icon {
+  width:32px; height:32px; border-radius:50%; flex-shrink:0;
+  background:var(--teal-50); border:1px solid var(--teal-100);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--teal-600); font-size:0.85rem;
+  transition:all 0.3s;
+}
+.faq-item.open .faq-icon { background:var(--teal-600); color:var(--white); transform:rotate(45deg); }
+.faq-answer {
+  max-height:0; overflow:hidden;
+  transition:max-height 0.4s var(--ease);
+}
+.faq-answer-inner { padding:0 0 1.5rem; color:var(--muted); font-size:0.9rem; line-height:1.85; font-weight:300; }
+
+/* ============================================================
+   SECTION 6 — FINAL CTA
+   PURPOSE: The conversion goal. Get them to reach out.
+   WHY LAST: After trust, proof, and objection removal, the
+   visitor is warm. Strike now with a clear, compelling offer.
+============================================================ */
+.cta {
+  background: var(--teal-800);
+  padding: 7rem 4rem;
+  position:relative; overflow:hidden;
+}
+.cta::before {
+  content:'';
+  position:absolute; top:-50%; left:-20%;
+  width:800px; height:800px;
+  background:radial-gradient(circle, rgba(52,211,153,0.12) 0%, transparent 60%);
+  pointer-events:none;
+}
+.cta::after {
+  content:'';
+  position:absolute; bottom:-50%; right:-10%;
+  width:600px; height:600px;
+  background:radial-gradient(circle, rgba(2,44,34,0.5) 0%, transparent 60%);
+  pointer-events:none;
+}
+.cta-inner {
+  max-width:1100px; margin:0 auto;
+  display:grid; grid-template-columns:1.2fr 1fr;
+  gap:5rem; align-items:center;
+  position:relative; z-index:1;
+}
+.cta-eyebrow {
+  display:inline-flex; align-items:center; gap:0.5rem;
+  font-size:0.75rem; font-weight:700; color:var(--teal-300);
+  text-transform:uppercase; letter-spacing:0.12em;
+  margin-bottom:1rem;
+}
+.cta-title {
+  font-family:var(--display);
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+  font-weight:700; letter-spacing:-0.03em; line-height:1.08;
+  color:var(--white); margin-bottom:1.25rem;
+}
+.cta-title em { color:var(--teal-300); font-style:italic; }
+.cta-sub { color:rgba(255,255,255,0.55); font-size:1rem; line-height:1.8; font-weight:300; margin-bottom:2.5rem; }
+.cta-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+.btn-cta-primary {
+  background:var(--teal-400); color:var(--teal-900);
+  padding:1rem 2.5rem; border-radius:50px;
+  font-weight:700; font-size:1rem; letter-spacing:0.01em;
+  border:none; cursor:pointer;
+  display:inline-flex; align-items:center; gap:0.6rem;
+  transition:all 0.25s var(--ease);
+}
+.btn-cta-primary:hover { background:var(--teal-300); transform:translateY(-3px); box-shadow:0 20px 40px rgba(16,185,129,0.3); }
+.btn-cta-secondary {
+  background:transparent; color:var(--white);
+  padding:1rem 2.5rem; border-radius:50px;
+  font-weight:500; font-size:1rem;
+  border:1px solid rgba(255,255,255,0.25);
+  cursor:pointer; display:inline-flex; align-items:center; gap:0.6rem;
+  transition:all 0.25s;
+}
+.btn-cta-secondary:hover { border-color:var(--teal-400); color:var(--teal-300); }
+
+.cta-form-card {
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(52,211,153,0.2);
+  border-radius:24px; padding:2.5rem;
+}
+.cta-form-title { font-family:var(--display); font-size:1.3rem; font-weight:700; color:var(--white); margin-bottom:0.5rem; }
+.cta-form-sub { font-size:0.82rem; color:rgba(255,255,255,0.45); margin-bottom:1.75rem; }
+.cta-form { display:flex; flex-direction:column; gap:1rem; }
+.cta-input {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(52,211,153,0.2);
+  color:var(--white); font-family:var(--body); font-size:0.9rem;
+  padding:0.85rem 1.1rem; border-radius:10px; width:100%;
+  outline:none; transition:border-color 0.2s;
+}
+.cta-input:focus { border-color:var(--teal-400); }
+.cta-input::placeholder { color:rgba(255,255,255,0.3); }
+.cta-textarea { height:100px; resize:none; }
+.btn-cta-form {
+  background:var(--teal-400); color:var(--teal-900);
+  padding:0.9rem; border-radius:10px;
+  font-weight:700; font-size:0.92rem;
+  border:none; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:0.5rem;
+  transition:all 0.2s;
+}
+.btn-cta-form:hover { background:var(--teal-300); transform:translateY(-1px); }
+.cta-promise { display:flex; align-items:center; gap:0.5rem; font-size:0.75rem; color:rgba(255,255,255,0.35); margin-top:0.5rem; }
+.cta-promise i { color:var(--teal-400); font-size:0.7rem; }
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer {
+  background:var(--navy);
+  padding:3rem 4rem;
+  display:flex; align-items:center; justify-content:space-between;
+  flex-wrap:wrap; gap:1.5rem;
+  border-top:1px solid rgba(52,211,153,0.08);
+}
+.footer-logo { font-family:var(--display); font-size:1.2rem; font-weight:700; color:var(--white); }
+.footer-logo span { color:var(--teal-300); }
+.footer-links { display:flex; gap:2rem; }
+.footer-links a { font-size:0.82rem; color:rgba(255,255,255,0.35); transition:color 0.2s; text-transform:uppercase; letter-spacing:0.06em; }
+.footer-links a:hover { color:var(--teal-300); }
+.footer-social { display:flex; gap:0.75rem; }
+.footer-social a {
+  width:36px; height:36px; border-radius:8px;
+  background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);
+  display:flex; align-items:center; justify-content:center;
+  color:rgba(255,255,255,0.4); font-size:0.9rem;
+  transition:all 0.2s;
+}
+.footer-social a:hover { background:var(--teal-700); color:var(--teal-300); border-color:var(--teal-700); }
+.footer-copy { font-size:0.78rem; color:rgba(255,255,255,0.2); width:100%; text-align:center; padding-top:1.5rem; border-top:1px solid rgba(255,255,255,0.05); margin-top:0.5rem; }
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:1024px) {
+  .nav { padding:1rem 2rem; }
+  .hero { grid-template-columns:1fr; }
+  .hero-right { display:none; }
+  .hero-left { padding:5rem 2rem 4rem; }
+  .services-grid { grid-template-columns:1fr 1fr; }
+  .testimonials-grid { grid-template-columns:1fr 1fr; }
+  .proof-stats { grid-template-columns:repeat(2,1fr); }
+  .faq-inner { grid-template-columns:1fr; gap:3rem; }
+  .faq-left { position:static; }
+  .cta-inner { grid-template-columns:1fr; gap:3rem; }
+  .services,.social-proof,.faq,.cta { padding:5rem 2rem; }
+  .trust { padding:2.5rem 2rem; }
+}
+@media (max-width:768px) {
+  .nav { padding:1rem 1.5rem; }
+  .nav-links { display:none; }
+  .nav-links.open { display:flex; flex-direction:column; position:fixed; top:66px; left:0; right:0; background:var(--teal-900); padding:1.5rem 2rem; border-bottom:1px solid rgba(52,211,153,0.1); gap:1.25rem; z-index:199; }
+  .hamburger { display:block; }
+  .services-grid { grid-template-columns:1fr; }
+  .testimonials-grid { grid-template-columns:1fr; }
+  .proof-stats { grid-template-columns:repeat(2,1fr); }
+  .trust-inner { flex-direction:column; align-items:flex-start; gap:1.5rem; }
+  .trust-badges { margin-left:0; }
+  .hero-stats { gap:1.5rem; flex-wrap:wrap; }
+  .footer { flex-direction:column; align-items:flex-start; padding:2.5rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== NAV ==================== -->
+<nav class="nav">
+  <a href="#" class="nav-logo">Cloud<span>sec.</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#proof">Work</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="#contact" class="nav-btn">Start a Project</a>
+    <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+
+<!-- ==================== SECTION 1: HERO ==================== -->
+<!--
+  CONTENT: Name, role, location, tagline, CTA buttons, 3 key stats.
+  WHY THIS ORDER: First impression — communicate who you are in
+  one glance. Stats build instant credibility. Two CTAs give
+  the visitor a choice: explore work OR contact now.
+-->
+<section class="hero" id="home">
+  <div class="hero-texture"></div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Available for Projects · Kampala, Uganda
+    </div>
+
+    <h1 class="hero-headline">
+      I Design.<br>
+      I <span class="accent">Build.</span><br>
+      <span class="line-stroke">I Deliver.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Hi, I'm <strong style="color:var(--teal-300);font-weight:600;">Nsita Livan</strong> — a graphic designer
+      and web developer at Cloudsec Technologies. I help businesses across
+      Uganda and beyond turn ideas into stunning digital experiences.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#proof" class="btn-hero-primary">
+        <i class="fa-solid fa-eye"></i> See My Work
+      </a>
+      <a href="#contact" class="btn-hero-secondary">
+        <i class="fa-solid fa-comment-dots"></i> Let's Talk
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">80<span>+</span></div>
+        <div class="hero-stat-label">Projects Done</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">5<span>+</span></div>
+        <div class="hero-stat-label">Years Active</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">40<span>+</span></div>
+        <div class="hero-stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hero-card-float">
+        <div class="hero-card-float-icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+          <div class="hero-card-float-text">Project Complete</div>
+          <div class="hero-card-float-sub">E-Commerce Platform ✓</div>
+        </div>
+      </div>
+      <div class="hero-card hero-card-main">
+        <div class="hero-card-avatar"><i class="fa-solid fa-user"></i></div>
+        <div class="hero-card-name">Nsita Livan</div>
+        <div class="hero-card-role">Graphic Designer &<br>Web Developer</div>
+        <div class="hero-card-location">
+          <i class="fa-solid fa-location-dot" style="color:var(--teal-400)"></i>
+          Kampala, Uganda
+        </div>
+      </div>
+      <div class="hero-card hero-card-badge">
+        <div class="hero-card-badge-num">★4.9</div>
+        <div class="hero-card-badge-label">Client<br>Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 2: TRUST ==================== -->
+<!--
+  CONTENT: "Trusted by" label, client/brand names, quality badges.
+  WHY HERE: Immediately after the hero, before any sales pitch.
+  Seeing familiar or professional names makes visitors relax
+  and trust you faster. It's social proof at a glance.
+-->
+<section class="trust">
+  <div class="trust-inner">
+    <span class="trust-label">Trusted by</span>
+    <div class="trust-divider"></div>
+    <div class="trust-logos">
+      <span class="trust-logo">FinTrack</span>
+      <span class="trust-logo">HealthPlus</span>
+      <span class="trust-logo">Mutebile Stores</span>
+      <span class="trust-logo">AgroConnect</span>
+      <span class="trust-logo">BuildRight UG</span>
+    </div>
+    <div class="trust-badges">
+      <div class="trust-badge"><i class="fa-solid fa-shield-halved"></i> Verified Designer</div>
+      <div class="trust-badge"><i class="fa-solid fa-bolt"></i> Fast Turnaround</div>
+      <div class="trust-badge"><i class="fa-solid fa-star"></i> 4.9 Rated</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 3: SERVICES ==================== -->
+<!--
+  CONTENT: 3 core services — Graphic Design, Web Development, Branding.
+  Each card has an icon, description, deliverables list, and link.
+  WHY HERE: Visitors now know who you are and that you're trusted.
+  Natural next question: "What exactly can you do for me?"
+  Answer it clearly and specifically.
+-->
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">What I Do</div>
+      <h2 class="section-title">Services Built for<br><em>Real Results</em></h2>
+      <p class="section-desc">From a logo that turns heads to a website that converts visitors into customers — I bring your vision to life with design and code.</p>
+    </div>
+
+    <div class="services-grid">
+      <!-- Service 1 -->
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon-wrap"><i class="fa-solid fa-pen-nib"></i></div>
+        <h3 class="service-title">Graphic Design</h3>
+        <p class="service-desc">Eye-catching visuals that communicate your brand story and make people stop scrolling.</p>
+        <ul class="service-list">
+          <li>Logo & Brand Identity</li>
+          <li>Social Media Graphics</li>
+          <li>Flyers, Posters & Print</li>
+          <li>Pitch Decks & Presentations</li>
+        </ul>
+        <div class="service-footer">
+          <a href="#contact" class="service-cta">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+          <span class="service-tag">Design</span>
+        </div>
+      </div>
+
+      <!-- Service 2 — Featured -->
+      <div class="service-card featured">
+        <div class="service-num">02 · Most Popular</div>
+        <div class="service-icon-wrap"><i class="fa-solid fa-code"></i></div>
+        <h3 class="service-title">Web Development</h3>
+        <p class="service-desc">Fast, modern websites and web apps that work beautifully on every device and turn visitors into clients.</p>
+        <ul class="service-list">
+          <li>Business & Portfolio Sites</li>
+          <li>E-Commerce Stores</li>
+          <li>Web Apps & Dashboards</li>
+          <li>SEO & Performance Optimisation</li>
+        </ul>
+        <div class="service-footer">
+          <a href="#contact" class="service-cta">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+          <span class="service-tag">Dev</span>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon-wrap"><i class="fa-solid fa-layer-group"></i></div>
+        <h3 class="service-title">UI / UX Design</h3>
+        <p class="service-desc">User interfaces that feel intuitive, look stunning, and make your product a joy to use.</p>
+        <ul class="service-list">
+          <li>Website UI Design</li>
+          <li>Mobile App Mockups</li>
+          <li>Wireframes & Prototypes</li>
+          <li>Design Systems</li>
+        </ul>
+        <div class="service-footer">
+          <a href="#contact" class="service-cta">Get Started <i class="fa-solid fa-arrow-right"></i></a>
+          <span class="service-tag">UI/UX</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 4: SOCIAL PROOF ==================== -->
+<!--
+  CONTENT: 3 client testimonials + 4 headline stats.
+  WHY HERE: You've shown WHAT you do. Now prove you do it WELL.
+  Real words from real clients are 10x more persuasive than
+  anything you say about yourself. Stats reinforce at a glance.
+-->
+<section class="social-proof" id="proof">
+  <div class="social-proof-inner">
+    <div class="section-header">
+      <div class="section-eyebrow">Client Stories</div>
+      <h2 class="section-title">Don't Take<br><em>My Word for It</em></h2>
+      <p class="section-desc">Here's what clients across Uganda say about working with Cloudsec Technologies.</p>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="testimonial-card highlight">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonial-text">Nsita completely transformed how our brand looks online. The logo, website, and social templates he designed are absolutely world-class. Clients have noticed — and so have our numbers.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AK</div>
+          <div>
+            <div class="testimonial-name">Aisha Kamara</div>
+            <div class="testimonial-role">CEO, FinTrack Uganda</div>
+            <div class="testimonial-project">Brand Identity + Website</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i>
+        </div>
+        <p class="testimonial-text">Our e-commerce store launched on time and within budget. Within 3 months, online sales grew by 60%. The site is fast, easy to manage, and our customers love it.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JM</div>
+          <div>
+            <div class="testimonial-name">James Mutebile</div>
+            <div class="testimonial-role">Director, Mutebile Stores</div>
+            <div class="testimonial-project">E-Commerce Development</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-quote-icon">"</div>
+        <div class="testimonial-stars">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <i class="fa-regular fa-star"></i>
+        </div>
+        <p class="testimonial-text">The mobile app UI he designed for our clinic is clean, intuitive, and patients actually enjoy using it. He listened carefully to our needs and delivered beyond expectations.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RN</div>
+          <div>
+            <div class="testimonial-name">Dr. Ruth Nakato</div>
+            <div class="testimonial-role">Medical Director, HealthPlus</div>
+            <div class="testimonial-project">Mobile App UI Design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proof-stats">
+      <div class="proof-stat">
+        <div class="proof-stat-num">80<span>+</span></div>
+        <div class="proof-stat-label">Projects Completed</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">40<span>+</span></div>
+        <div class="proof-stat-label">Satisfied Clients</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">4.9<span>★</span></div>
+        <div class="proof-stat-label">Average Rating</div>
+      </div>
+      <div class="proof-stat">
+        <div class="proof-stat-num">5<span>yr</span></div>
+        <div class="proof-stat-label">Years of Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 5: FAQ ==================== -->
+<!--
+  CONTENT: 5 common client questions with clear honest answers.
+  WHY HERE: By now the visitor is interested but may have doubts —
+  pricing, timeline, process, communication. Answer these
+  proactively so nothing stops them from reaching out.
+-->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-left">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Questions?<br><em>Answered.</em></h2>
+      <p>Most clients ask the same things before getting started. Here are honest answers so you know exactly what to expect when we work together.</p>
+      <div class="faq-contact-card">
+        <p>Still have a question?</p>
+        <strong>I reply within 24 hours.</strong>
+        <a href="#contact">Send me a message <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item open">
+        <button class="faq-question">
+          <span class="faq-question-text">How much does a website cost?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Every project is different, so I don't have a one-size-fits-all price. A simple business website starts from around UGX 500,000 while a full e-commerce platform or custom web app varies based on features. I always provide a clear quote after a free consultation — no surprises, ever.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="faq-question-text">How long does a project take?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">A logo or brand identity takes 3–7 days. A standard website takes 1–3 weeks. A full e-commerce store or web app takes 3–6 weeks depending on complexity. I always agree on a timeline before we start, and I keep you updated throughout the process.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="faq-question-text">What information do you need to get started?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Just your idea is enough to start a conversation! For a design project I'll need your business name, colours you like, and any reference examples. For a website I'll need your content (text, images) or I can help you create it. We go through a simple discovery session before anything begins.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="faq-question-text">Do you work with clients outside Kampala?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Absolutely. I work with clients all across Uganda and internationally via WhatsApp, email, and video calls. Most of my workflow is fully remote, so location is never a barrier. If you're in Kampala we can also meet in person.</div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="faq-question-text">What happens after the project is delivered?</span>
+          <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Every project includes a free revision round and 30 days of post-launch support. I also offer ongoing maintenance packages if you need regular updates, security checks, or new features added over time. You're never left stranded after delivery.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION 6: FINAL CTA ==================== -->
+<!--
+  CONTENT: Compelling headline + quick contact form side by side.
+  WHY LAST: The visitor has now read everything — they know you,
+  trust you, understand your services, and have no more objections.
+  This is the moment to ask for the action. Make it easy,
+  low-friction, and warm. Not "BUY NOW" but "Let's talk."
+-->
+<section class="cta" id="contact">
+  <div class="cta-inner">
+    <div class="cta-left">
+      <div class="cta-eyebrow"><i class="fa-solid fa-rocket"></i> Ready When You Are</div>
+      <h2 class="cta-title">Let's Build<br>Something<br><em>Great Together</em></h2>
+      <p class="cta-sub">Whether you need a brand identity, a business website, or a complete digital overhaul — I'm here and ready to help. Let's start with a free, no-obligation conversation.</p>
+      <div class="cta-actions">
+        <a href="https://wa.me/256741061920" class="btn-cta-primary" target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+        </a>
+        <a href="mailto:livansecret8@gmail.com" class="btn-cta-secondary">
+          <i class="fa-solid fa-envelope"></i> Send an Email
+        </a>
+      </div>
+    </div>
+
+    <div class="cta-form-card">
+      <div class="cta-form-title">Send a Quick Message</div>
+      <div class="cta-form-sub">I'll get back to you within 24 hours.</div>
+      <div class="cta-form">
+        <input class="cta-input" type="text" placeholder="Your Name">
+        <input class="cta-input" type="email" placeholder="Email or WhatsApp Number">
+        <input class="cta-input" type="text" placeholder="What do you need? (e.g. Logo, Website)">
+        <textarea class="cta-input cta-textarea" placeholder="Tell me a bit about your project..."></textarea>
+        <button class="btn-cta-form">
+          <i class="fa-solid fa-paper-plane"></i> Send Message
+        </button>
+        <div class="cta-promise">
+          <i class="fa-solid fa-lock"></i>
+          Your information is private and never shared.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <a href="#" class="footer-logo">Cloud<span>sec.</span></a>
+  <nav class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#proof">Work</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="footer-social">
+    <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="#" aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+  </div>
+  <div class="footer-copy">© 2025 Nsita Livan · Cloudsec Technologies, Kampala Uganda. All rights reserved.</div>
+</footer>
+
+<script>
+  // Mobile nav toggle
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const btn = item.querySelector('.faq-question');
+    const answer = item.querySelector('.faq-answer');
+    // Set initial open state
+    if (item.classList.contains('open')) {
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+    }
+    btn.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => {
+        i.classList.remove('open');
+        i.querySelector('.faq-answer').style.maxHeight = '0';
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Scroll-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.style.opacity = '1'; });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.service-card, .testimonial-card, .blog-card').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
